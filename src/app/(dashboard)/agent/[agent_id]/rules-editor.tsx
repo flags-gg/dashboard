@@ -58,7 +58,7 @@ export function RulesEditor({ open, onOpenChange, title, rules, onSave }: {
     <Dialog open={open} onOpenChange={o => { if (o) { setDrafts(rules.map(toDraft)); setError(null); } onOpenChange(o); }}>
       <DialogContent className="w-[calc(100%-2rem)] sm:max-w-5xl">
         <DialogHeader>
-          <DialogTitle>Targeting rules · {title}</DialogTitle>
+          <DialogTitle>Targeting rules for {title}</DialogTitle>
           <DialogDescription>
             Checked top to bottom against what your app tells the SDK about the user (its <code>context</code>).
             The first match decides; if none match, the rollout applies. Matching ignores case. Lists like <code>groups</code> match on any item.

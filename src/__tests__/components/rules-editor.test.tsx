@@ -70,12 +70,12 @@ describe("StateCell rules workflow", () => {
     fireEvent.click(screen.getByRole("button", { name: "25%" }));
     fireEvent.click(screen.getByRole("button", { name: "Edit rules" }));
 
-    const editor = screen.getByRole("dialog", { name: "Targeting rules · checkout in dev" });
+    const editor = screen.getByRole("dialog", { name: "Targeting rules for checkout in dev" });
     fireEvent.click(within(editor).getByRole("button", { name: "Add rule" }));
     fireEvent.change(within(editor).getByRole("textbox", { name: "Rule 1 values" }), { target: { value: "@acme.com" } });
     fireEvent.click(within(editor).getByRole("button", { name: "Save rules" }));
 
-    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Targeting rules · checkout in dev" })).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Targeting rules for checkout in dev" })).not.toBeInTheDocument());
     expect(global.fetch).toHaveBeenCalledWith("/api/flag/rules", expect.objectContaining({ method: "PUT", body: JSON.stringify({
       flag_id: "1", rules: [{ attribute: "email", operator: "ends_with", values: ["@acme.com"], serve: true }],
     }) }));
@@ -99,10 +99,10 @@ describe("StateCell rules workflow", () => {
     if (dismiss === "Cancel") {
       fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     } else {
-      fireEvent.keyDown(screen.getByRole("dialog", { name: "Targeting rules · checkout in dev" }), { key: "Escape" });
+      fireEvent.keyDown(screen.getByRole("dialog", { name: "Targeting rules for checkout in dev" }), { key: "Escape" });
     }
 
-    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Targeting rules · checkout in dev" })).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Targeting rules for checkout in dev" })).not.toBeInTheDocument());
     expect(screen.getByText("50% of visitors")).toBeVisible();
     expect(screen.getByRole("switch", { name: "Enabled" })).toBeChecked();
     expect(global.fetch).not.toHaveBeenCalled();

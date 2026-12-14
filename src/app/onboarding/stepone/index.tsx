@@ -95,7 +95,7 @@ export default function StepOne() {
 
   return (
     <>
-      <Card className={"gap-3 col-span-2 min-w-[40rem] p-3"}>
+      <Card className={"gap-3 p-3 lg:col-span-2"}>
         <CardTitle className={"group flex items-center gap-2 text-lg"}>
           Step One
         </CardTitle>

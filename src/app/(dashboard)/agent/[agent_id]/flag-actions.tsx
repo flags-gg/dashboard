@@ -39,7 +39,7 @@ export function PromoteButton({ flagId, to }: { flagId: string, to: string }) {
   const { busy, run } = useAction();
   return (
     <Button size={"sm"} variant={"ghost"} disabled={busy} aria-label={`Promote to ${to}`}
-      className={"h-7 gap-1 rounded-full border border-dashed px-2.5 text-xs text-muted-foreground hover:text-foreground"}
+      className={"h-7 gap-1 rounded-md border border-dashed px-2.5 text-xs text-muted-foreground hover:text-foreground"}
       onClick={() => run("Promote", "/api/flag/promote", "POST", { flag_id: flagId })}>
       {busy ? <Spinner /> : <ArrowRight className={"size-3.5"} />}
       Promote
@@ -53,7 +53,7 @@ export function RemoveFlag({ agentId, name, ticket }: { agentId: string, name: s
     <AlertDialog>
       <AlertDialogTrigger asChild>
         <Button size={"icon"} variant={"ghost"} disabled={busy} aria-label={`Remove ${name}`}
-          className={"size-8 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:text-destructive"}>
+          className={"size-8 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 hover:text-destructive"}>
           {busy ? <Spinner /> : <Archive className={"size-4"} />}
         </Button>
       </AlertDialogTrigger>

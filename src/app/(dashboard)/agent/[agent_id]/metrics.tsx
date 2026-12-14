@@ -32,7 +32,7 @@ const tooltip = (labelKey?: string) => {
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const fmt = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
 const ms = (v: number) => (v === 0 ? "—" : v > 1000 ? ">1s" : `≤${v}ms`);
-const shortDay = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+const shortDay = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString("en-GB", { month: "short", day: "numeric" });
 
 function Tile({ label, value, hint }: { label: string, value: string, hint?: string }) {
   return (

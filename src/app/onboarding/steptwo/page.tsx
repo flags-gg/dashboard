@@ -20,8 +20,8 @@ export default async function Onboarding() {
   }
 
   return (
-    <div className={"grid grid-cols-3 gap-3"}>
-      <header className={"col-span-3"}>
+    <div className={"grid gap-3 lg:grid-cols-3"}>
+      <header className={"lg:col-span-3"}>
         <h1 className={"text-2xl font-semibold"}>Onboarding</h1>
       </header>
       <StepTwo />

@@ -10,6 +10,7 @@ import { getUserDetailsServer } from "~/server/get-user-details";
 import { getDashboardSummary } from "~/server/get-dashboard-summary";
 import { redirect } from "next/navigation";
 import { InfoBoxError } from "~/components/InfoBoxError";
+import { render, screen, within } from "@testing-library/react";
 
 describe("first-login onboarding", () => {
   beforeEach(() => jest.clearAllMocks());
@@ -27,5 +28,25 @@ describe("first-login onboarding", () => {
     expect(result.type).toBe(InfoBoxError);
     expect(getDashboardSummary).not.toHaveBeenCalled();
     expect(redirect).not.toHaveBeenCalled();
+  });
+});
+
+describe("home overview", () => {
+  it("merges flag counts and request counts into one row per environment, busiest first", async () => {
+    (getUserDetailsServer as jest.Mock).mockResolvedValue({ onboarded: true });
+    (getDashboardSummary as jest.Mock).mockResolvedValue({
+      recentFlagChanges: [],
+      environmentCoverage: [{ environment_id: "e1", name: "dev", project_name: "P", agent_name: "A", totalFlags: 3, enabledFlags: 1 }],
+      stats: { request_totals: {}, environment_requests: [
+        { environment_id: "e1", environment_name: "dev", total_requests: 5 },
+        { environment_id: "e2", environment_name: "prod", project_name: "P", agent_name: "A", total_requests: 1200 },
+      ] },
+    });
+    render(await Home());
+    const rows = screen.getAllByRole("row").filter(r => within(r).queryByRole("link"));
+    expect(rows.map(r => within(r).getByRole("link").textContent)).toEqual(["prod", "dev"]);
+    expect(within(rows[0]!).getAllByRole("cell").map(c => c.textContent)).toEqual(["prodP / A", "-", "-", "1,200"]);
+    expect(within(rows[1]!).getAllByRole("cell").map(c => c.textContent)).toEqual(["devP / A", "3", "1", "5"]);
+    expect(screen.getByText("No flag changes yet.")).toBeInTheDocument();
   });
 });

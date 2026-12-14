@@ -1,4 +1,3 @@
-import { GeistSans } from "geist/font/sans";
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
 import { Inter as FontSans } from "next/font/google"
@@ -32,7 +31,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={cn("min-h-screen bg-background font-sans antialiased", fontSans.variable)}>
         <ClerkProvider>
           <ClientProvider>

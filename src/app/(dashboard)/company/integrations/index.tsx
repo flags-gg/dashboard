@@ -103,7 +103,7 @@ export default function Integrations() {
                 {data.map(t => (
                   <TableRow key={t.id}>
                     <TableCell>{t.name}</TableCell>
-                    <TableCell>{new Date(t.created_at).toLocaleDateString()}</TableCell>
+                    <TableCell>{new Date(t.created_at).toLocaleDateString("en-GB")}</TableCell>
                     <TableCell>
                       <Button variant={"ghost"} size={"icon"} disabled={busy} aria-label={`Revoke ${t.name}`}
                         onClick={() => { if (confirm(`Revoke "${t.name}"? Anything using it stops working.`)) void act("Revoke token", async () => { await send("DELETE", { id: t.id }); }); }}>
