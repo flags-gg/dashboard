@@ -189,7 +189,7 @@ export default function Maker({menuId, environmentId}: {menuId: string; environm
 
   const keyRow = (label: string, keys: {id: string, icon: string}[]) => (
     <div className={"space-y-2"}>
-      <p className={"text-xs font-medium uppercase tracking-wide text-muted-foreground"}>{label}</p>
+      <p className={"text-sm font-medium"}>{label}</p>
       <div className={"flex flex-wrap gap-1.5"}>
         {keys.map((key) => <Draggable key={`${key.id}-draggable`} id={key.id} icon={key.icon} onAdd={handleAdd} />)}
       </div>

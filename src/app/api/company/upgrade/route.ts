@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   }
 
   const stripe = new Stripe(env.STRIPE_SECRET, {
-    apiVersion: "2026-10-28.endive",
+    apiVersion: Stripe.API_VERSION,
     typescript: true,
     appInfo: {
       name: "Flags.gg",

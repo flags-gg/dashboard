@@ -68,7 +68,7 @@ export function EnvFlagTable({ env, next, agentId, flags }: {
                   </TableCell>
                 )}
                 <TableCell>
-                  <div className="flex justify-end gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+                  <div className="flex justify-end gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100">
                     <EditFlag flag={{ enabled: f.state.enabled, details: { id: f.state.flag_id, name: f.name, lastChanged: "", promoted: f.inNext } }} />
                     <DeleteFlag flag={{ enabled: f.state.enabled, details: { id: f.state.flag_id, name: f.name, lastChanged: "", promoted: f.inNext } }} />
                   </div>

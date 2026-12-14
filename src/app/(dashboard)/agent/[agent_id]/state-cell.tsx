@@ -127,7 +127,14 @@ export function StateCell({ name, env, state }: { name: string, env: string, sta
       </span>
       <PopoverContent className="w-72 space-y-4" align="start"
         // The rules dialog is portalled outside this popover; keep the controls and draft while it has focus.
-        onInteractOutside={event => { if (editing) event.preventDefault(); }}>
+        onInteractOutside={event => { if (editing) event.preventDefault(); }}
+        onEscapeKeyDown={event => {
+          // Radix may deliver Escape to the popover first when it and the dialog use different layer versions.
+          if (editing) {
+            event.preventDefault();
+            setEditing(false);
+          }
+        }}>
         <div>
           <p className="text-sm font-medium">Advanced options</p>
           <p className="mt-1 text-sm">{name}</p>

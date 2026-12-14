@@ -12,7 +12,6 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -34,16 +33,15 @@ export default function Standard() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <Link href={"/"}>
-          <Image src={"/logo512.png"} alt={"Flags.gg"} width={250} height={250} className={"size-25 cursor-pointer ml-15"} />
+        <Link href={"/"} className={"mx-auto"}>
+          <Image src={"/logo512.png"} alt={"Flags.gg"} width={96} height={96} className={"size-12"} />
         </Link>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Dashboard</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem key={"dashboard"}>
+              <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href={"/"}>
                     <Home className={"size-5"} />
@@ -51,48 +49,7 @@ export default function Standard() {
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        {is("docs")?.enabled() && (
-          <SidebarGroup>
-            <SidebarGroupLabel>Docs</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem key={"docs"}>
-                  <SidebarMenuButton asChild>
-                    <a href={"https://docs.flags.gg"} target={"_blank"} rel={"noreferrer"}>
-                      <Book className={"size-5"} />
-                      <span>Docs</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
-        {is("show company")?.enabled() && (
-          <SidebarGroup>
-            <SidebarGroupLabel>Company</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem key={"company"}>
-                  <SidebarMenuButton asChild>
-                    <Link href={"/company"}>
-                      <Building2 className={"size-5"} />
-                      <span>Company</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
-        <SidebarGroup>
-          <SidebarGroupLabel>Projects</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem key={"projects"}>
+              <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href={"/projects"}>
                     <SquareGanttChart className={"size-5"} />
@@ -100,6 +57,26 @@ export default function Standard() {
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
+              {is("show company")?.enabled() && (
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild>
+                    <Link href={"/company"}>
+                      <Building2 className={"size-5"} />
+                      <span>Company</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )}
+              {is("docs")?.enabled() && (
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild>
+                    <a href={"https://docs.flags.gg"} target={"_blank"} rel={"noreferrer"}>
+                      <Book className={"size-5"} />
+                      <span>Docs</span>
+                    </a>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

@@ -5,7 +5,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel, SidebarHeader,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem
@@ -23,16 +23,15 @@ export default function Onboarding() {
   return(
     <Sidebar>
       <SidebarHeader>
-        <Link href={"/"}>
-          <Image src={"/logo512.png"} alt={"Flags.gg"} width={250} height={250} className={"size-25 cursor-pointer ml-15"} />
+        <Link href={"/"} className={"mx-auto"}>
+          <Image src={"/logo512.png"} alt={"Flags.gg"} width={96} height={96} className={"size-12"} />
         </Link>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Dashboard</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem key={"dashboard"}>
+              <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href={"/"}>
                     <Home className={"size-5"} />
@@ -40,15 +39,18 @@ export default function Onboarding() {
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        {is("docs")?.enabled() && (
-          <SidebarGroup>
-            <SidebarGroupLabel>Docs</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem key={"docs"}>
+              {user && (
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild>
+                    <Link href={"/onboarding"}>
+                      <HousePlus className={"size-5"} />
+                      <span>Onboarding</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )}
+              {is("docs")?.enabled() && (
+                <SidebarMenuItem>
                   <SidebarMenuButton asChild>
                     <a href={"https://docs.flags.gg"} target={"_blank"} rel={"noreferrer"}>
                       <Book className={"size-5"} />
@@ -56,27 +58,10 @@ export default function Onboarding() {
                     </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
-        {user && (
-          <SidebarGroup>
-            <SidebarGroupLabel>Onboarding</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem key={"onboarding"}>
-                  <SidebarMenuButton asChild>
-                    <Link href={"/onboarding"}>
-                      <HousePlus className={"size-5"} />
-                      <span>OnBoard</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
+              )}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
     </Sidebar>
   );

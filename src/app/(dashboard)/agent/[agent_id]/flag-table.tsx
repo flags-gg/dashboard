@@ -104,7 +104,7 @@ export function FlagTable({ data, agentId }: { data: AgentFlags, agentId: string
                       <TableCell key={env.environment_id} className={cn("whitespace-nowrap text-center", env === prod && "bg-muted/30")}>
                         {state ? <StateCell name={flag.name} env={env.name} state={state} />
                           : i === deepest + 1 && from ? <PromoteButton flagId={from.flag_id} to={env.name} />
-                          : <span className="text-muted-foreground/50" aria-label="Not promoted yet">·</span>}
+                          : <><span aria-hidden className="text-muted-foreground/50">·</span><span className="sr-only">Not promoted yet</span></>}
                       </TableCell>
                     );
                   })}

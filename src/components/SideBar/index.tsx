@@ -33,7 +33,7 @@ export default function SideBar() {
     return (
       <Sidebar>
         <SidebarHeader>
-          <Link href="/"><Image src="/logo512.png" alt="Flags.gg" width={250} height={250} className="size-25 ml-15" /></Link>
+          <Link href="/" className="mx-auto"><Image src="/logo512.png" alt="Flags.gg" width={96} height={96} className="size-12" /></Link>
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup className="gap-3 p-4">
